@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone Tracker Togo — Signalement</title>
+<style>
+:root{--navy:#102544;--blue:#1769e0;--pale:#eef4ff;--ink:#17263d;--muted:#63738a;--line:#e1e8f2;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#102544,#1769e0);color:white;padding:28px 18px 34px}
+nav,main{max-width:1040px;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;letter-spacing:.3px;font-size:19px}.pill{font-size:12px;border:1px solid #ffffff70;padding:6px 10px;border-radius:30px}
+.hero{max-width:1040px;margin:30px auto 0}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.08;margin:0 0 12px}.hero p{max-width:680px;color:#e1eaff;line-height:1.6}
+main{padding:22px 16px 48px}.notice{background:#fff7e6;border:1px solid #f0d69d;color:#664b12;border-radius:13px;padding:14px 16px;line-height:1.5;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 8px 26px #172b4d08}
+h2{margin:0 0 8px;font-size:21px}h3{font-size:16px;margin:0 0 7px}.muted{color:var(--muted);line-height:1.5}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.tile{padding:14px;background:var(--pale);border-radius:12px}.tile b{display:block;margin-bottom:4px}.tile span{font-size:13px;color:var(--muted)}
+label{display:block;font-weight:650;margin:14px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #ccd6e4;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+button{background:var(--blue);color:white;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;margin-top:15px}
+button.alt{background:#eaf0fa;color:#1a3152}.status{display:none;padding:13px;background:#edf8f1;border:1px solid #bce2c8;border-radius:10px;margin-top:14px;line-height:1.5}
+ul{padding-left:20px;line-height:1.65}.links a{display:block;padding:11px 0;border-bottom:1px solid var(--line);color:#1559bc;text-decoration:none}.links a:last-child{border:0}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px;line-height:1.6}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><nav><div class="brand">🛡️ PHONE TRACKER TOGO</div><div class="pill">PROTOTYPE V2 · DÉMO</div></nav>
+<div class="hero"><h1>Un signalement mieux organisé.<br>Un téléphone mieux protégé.</h1>
+<p>Projet de plateforme nationale pour centraliser les déclarations de perte et de vol de téléphones et faciliter leur transmission aux organismes compétents, sous réserve de partenariats et d'autorisations officielles.</p></div></header>
+<main>
+<div class="notice"><b>Prototype de démonstration — pas un service officiel.</b><br>Les déclarations saisies ici ne sont ni envoyées ni enregistrées. N'entrez pas de véritable IMEI, pièce d'identité ou numéro personnel. Aucune localisation par IMEI n'est réalisée.</div>
+<div class="grid">
+<section class="card"><h2>Préparer un signalement</h2><p class="muted">Maquette du futur formulaire citoyen. Les champs sont fictifs et servent uniquement à montrer le parcours.</p>
+<label for="kind">Type de signalement</label><select id="kind"><option>Vol</option><option>Perte</option><option>Retrouvé</option></select>
+<label for="device">Marque et modèle (exemple fictif)</label><input id="device" placeholder="Ex. : Smartphone modèle X">
+<label for="network">Opérateur concerné</label><select id="network"><option>Moov Africa Togo</option><option>Yas Togo</option><option>Autre / à confirmer</option></select>
+<label for="fakeimei">IMEI de démonstration uniquement</label><input id="fakeimei" placeholder="Ne pas saisir un vrai IMEI">
+<label for="place">Ville / localité (sans adresse privée)</label><input id="place" placeholder="Ex. : Lomé">
+<label for="desc">Description non sensible</label><textarea id="desc" rows="3" placeholder="Décrire brièvement les circonstances, sans données privées."></textarea>
+<button onclick="preview()">Prévisualiser le dossier fictif</button><button class="alt" onclick="resetForm()">Effacer</button>
+<div class="status" id="status" aria-live="polite"></div>
+</section>
+<aside>
+<section class="card"><h2>Parcours du dossier</h2>
+<div class="tiles"><div class="tile"><b>01 · Déclarer</b><span>Le citoyen prépare sa déclaration.</span></div><div class="tile"><b>02 · Vérifier</b><span>Un service habilité contrôle les justificatifs.</span></div><div class="tile"><b>03 · Transmettre</b><span>Le dossier est orienté vers l'organisme compétent.</span></div><div class="tile"><b>04 · Suivre</b><span>Le déclarant reçoit un statut autorisé.</span></div></div>
+<h3>Principes de sécurité</h3><ul><li>Accès limité par rôle et habilitation.</li><li>Collecte minimale des données.</li><li>Journalisation des consultations.</li><li>Durées de conservation définies et contrôlées.</li><li>Aucune carte de localisation publique.</li></ul>
+</section>
+<section class="card links" style="margin-top:16px"><h2>Organismes à consulter</h2>
+<a href="https://arcep.tg/" target="_blank" rel="noopener">ARCEP Togo — régulation télécoms ↗</a>
+<a href="https://ipdcp.tg/" target="_blank" rel="noopener">IPDCP — protection des données ↗</a>
+<a href="https://moov-africa.tg/contactez-nous/" target="_blank" rel="noopener">Moov Africa Togo — contact ↗</a>
+<a href="https://yas.tg/assistance/" target="_blank" rel="noopener">Yas Togo — assistance ↗</a>
+</section></aside></div>
+<footer>Phone Tracker Togo — projet indépendant en phase de conception.<br>Ce prototype ne représente ni l'État togolais, ni l'ARCEP, ni la police, ni un opérateur télécom.</footer>
+</main>
+<script>
+function preview(){
+ const v=id=>document.getElementById(id).value.trim();
+ const s=document.getElementById('status');
+ s.style.display='block';
+ s.textContent='APERÇU FICTIF — '+v('kind')+' · '+(v('device')||'Modèle non précisé')+' · '+v('network')+' · '+(v('place')||'Localité non précisée')+'. Aucun dossier réel n’a été créé ou transmis.';
+}
+function resetForm(){['device','fakeimei','place','desc'].forEach(id=>document.getElementById(id).value='');document.getElementById('kind').selectedIndex=0;document.getElementById('network').selectedIndex=0;document.getElementById('status').style.display='none';}
+</script></body></html>
